@@ -39,16 +39,19 @@
                 <data android:scheme="https" android:host="tehillah.live" android:pathPrefix="/song" />
             </intent-filter>
         </activity>
+
+        <!-- Automotive/Android Auto declaration -->
+        <meta-data
+            android:name="com.google.android.gms.car.application"
+            android:resource="@xml/automotive_app_desc" />
+
         <service
             android:name=".player.PlayerService"
-            android:exported="false"
-            android:foregroundServiceType="mediaPlayback|mediaPlayback|mediaPlayback">
+            android:exported="true"
+            android:foregroundServiceType="mediaPlayback">
             <intent-filter>
                 <action android:name="androidx.media3.session.MediaSessionService" />
                 <action android:name="android.media.browse.MediaBrowserService" />
-            </intent-filter>
-            <intent-filter>
-                <action android:name="androidx.media3.session.MediaSessionService" />
             </intent-filter>
         </service>
         <provider
